@@ -1,0 +1,83 @@
+[[extend 'layout.html']]
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Módulo de Auditoría Mensual</h1>
+    </div>
+
+    [[if errors:]]
+    <div class="alerta--error">
+        <ul>
+            [[for err in errors:]]
+            <li>[[=err]]</li>
+            [[pass]]
+        </ul>
+    </div>
+    [[pass]]
+
+    [[if success_msg:]]
+    <div style="color: var(--color-success); margin-bottom: 1rem; font-weight: 500;">
+        [[=success_msg]]
+    </div>
+    [[pass]]
+
+    [[if has_role(user, 'admin_ti') or has_role(user, 'auditor'):]]
+    <form method="POST" class="formulario" style="max-width: 100%; margin-bottom: var(--spacing-lg);">
+        <h3 style="font-size: 1.125rem; font-weight: 600;">Ejecutar Nueva Auditoría</h3>
+        <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+            <div class="formulario__campo" style="flex: 1; min-width: 200px;">
+                <label class="formulario__label">Sistema IT</label>
+                <select name="sistema_id" class="formulario__select" required>
+                    [[for sistema in sistemas:]]
+                    <option value="[[=sistema.id]]">[[=sistema.nombre]]</option>
+                    [[pass]]
+                </select>
+            </div>
+            <div class="formulario__campo" style="flex: 1; min-width: 120px;">
+                <label class="formulario__label">Año</label>
+                <input type="number" name="anio" class="formulario__input" value="2025" required>
+            </div>
+            <div class="formulario__campo" style="flex: 1; min-width: 120px;">
+                <label class="formulario__label">Mes (1-12)</label>
+                <input type="number" name="mes" min="1" max="12" class="formulario__input" value="1" required>
+            </div>
+        </div>
+        <div class="formulario__acciones">
+            <button type="submit" class="btn btn--primary">Calcular y Registrar Auditoría</button>
+        </div>
+    </form>
+    [[pass]]
+
+    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: var(--spacing-sm);">Historial de Auditorías</h3>
+    <table class="tabla-sla">
+        <thead>
+            <tr>
+                <th>Sistema</th>
+                <th>Periodo</th>
+                <th>Uptime Req.</th>
+                <th>Uptime Real</th>
+                <th>Min. Caída</th>
+                <th>Horas Exceso</th>
+                <th>Multa ($)</th>
+                <th>Cumple</th>
+            </tr>
+        </thead>
+        <tbody>
+            [[for row in auditorias:]]
+            <tr class="tabla-sla__fila">
+                <td>[[=row.sistema_it.nombre]]</td>
+                <td>[[=row.auditoria_mensual.anio]]/[[=f"{row.auditoria_mensual.mes:02d}"]]</td>
+                <td>[[=row.auditoria_mensual.uptime_requerido_snapshot]]%</td>
+                <td>[[=row.auditoria_mensual.uptime_real]]%</td>
+                <td>[[=row.auditoria_mensual.minutos_caida_total]] min</td>
+                <td>[[=row.auditoria_mensual.horas_exceso]] h</td>
+                <td>$[[=row.auditoria_mensual.multa_calculada]]</td>
+                <td>
+                    <span class="badge [[='badge--cumple' if row.auditoria_mensual.cumple_sla else 'badge--incumple']]">
+                        [[='Cumple' if row.auditoria_mensual.cumple_sla else 'Incumple']]
+                    </span>
+                </td>
+            </tr>
+            [[pass]]
+        </tbody>
+    </table>
+</div>

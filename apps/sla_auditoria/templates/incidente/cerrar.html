@@ -1,0 +1,29 @@
+[[extend 'layout.html']]
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Cerrar Incidente</h1>
+        <p>Sistema: [[=sistema.nombre]] | Inicio: [[=incidente.fecha_hora_inicio]]</p>
+        <a href="[[=URL('incidente/index')]]" class="btn btn--secondary">Volver</a>
+    </div>
+
+    [[if errors:]]
+    <div class="alerta--error">
+        <ul>
+            [[for err in errors:]]
+            <li>[[=err]]</li>
+            [[pass]]
+        </ul>
+    </div>
+    [[pass]]
+
+    <form method="POST" class="formulario">
+        <div class="formulario__campo">
+            <label class="formulario__label">Fecha y Hora de Fin</label>
+            <input type="datetime-local" name="fecha_hora_fin" class="formulario__input" required>
+        </div>
+        <div class="formulario__acciones">
+            <button type="submit" class="btn btn--primary">Cerrar Incidente</button>
+            <a href="[[=URL('incidente/index')]]" class="btn btn--secondary">Cancelar</a>
+        </div>
+    </form>
+</div>

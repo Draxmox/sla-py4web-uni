@@ -1,0 +1,42 @@
+[[extend 'layout.html']]
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Incidentes de Caída</h1>
+        [[if has_role(user, 'admin_ti'):]]
+        <a href="[[=URL('incidente/create')]]" class="btn btn--primary">Registrar Incidente</a>
+        [[pass]]
+    </div>
+
+    <table class="tabla-sla">
+        <thead>
+            <tr>
+                <th>Sistema</th>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            [[for row in incidentes:]]
+            <tr class="tabla-sla__fila">
+                <td>[[=row.sistema_it.nombre]]</td>
+                <td>[[=row.incidente_caida.fecha_hora_inicio]]</td>
+                <td>
+                    [[if row.incidente_caida.fecha_hora_fin:]]
+                        [[=row.incidente_caida.fecha_hora_fin]]
+                    [[else:]]
+                        <span class="badge badge--incumple">Abierto</span>
+                    [[pass]]
+                </td>
+                <td>[[=row.incidente_caida.descripcion or '-']]</td>
+                <td>
+                    [[if has_role(user, 'admin_ti') and row.incidente_caida.fecha_hora_fin is None:]]
+                    <a href="[[=URL('incidente/cerrar', row.incidente_caida.id)]]" class="btn btn--secondary">Cerrar</a>
+                    [[pass]]
+                </td>
+            </tr>
+            [[pass]]
+        </tbody>
+    </table>
+</div>

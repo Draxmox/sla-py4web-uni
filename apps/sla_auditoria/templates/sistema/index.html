@@ -1,0 +1,45 @@
+[[extend 'layout.html']]
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Sistemas IT</h1>
+        [[if has_role(user, 'admin_ti'):]]
+        <a href="[[=URL('sistema/create')]]" class="btn btn--primary">Registrar nuevo Sistema</a>
+        [[pass]]
+    </div>
+
+    <table class="tabla-sla">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>SLA Asociado</th>
+                <th>Uptime Req.</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            [[for row in sistemas:]]
+            <tr class="tabla-sla__fila">
+                <td>[[=row.sistema_it.nombre]]</td>
+                <td>[[=row.sistema_it.descripcion or '-']]</td>
+                <td>[[=row.acuerdo_sla.nombre]]</td>
+                <td>[[=row.acuerdo_sla.uptime_requerido]]%</td>
+                <td>
+                    <span class="badge [[='badge--activo' if row.sistema_it.activo else 'badge--inactivo']]">
+                        [[='Activo' if row.sistema_it.activo else 'Inactivo']]
+                    </span>
+                </td>
+                <td>
+                    [[if has_role(user, 'admin_ti'):]]
+                    <a href="[[=URL('sistema/edit', row.sistema_it.id)]]" class="btn btn--secondary">Editar</a>
+                    <form action="[[=URL('sistema/delete', row.sistema_it.id)]]" method="POST" class="formulario--inline">
+                        <button type="submit" class="btn btn--danger" onclick="return confirm('¿Eliminar este sistema?')">Eliminar</button>
+                    </form>
+                    [[pass]]
+                </td>
+            </tr>
+            [[pass]]
+        </tbody>
+    </table>
+</div>

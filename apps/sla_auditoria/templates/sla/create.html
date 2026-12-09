@@ -1,0 +1,44 @@
+[[extend 'layout.html']]
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Crear Nuevo Acuerdo SLA</h1>
+        <a href="[[=URL('sla/index')]]" class="btn btn--secondary">Volver</a>
+    </div>
+
+    [[if errors:]]
+    <div class="alerta--error">
+        <ul>
+            [[for err in errors:]]
+            <li>[[=err]]</li>
+            [[pass]]
+        </ul>
+    </div>
+    [[pass]]
+
+    <form method="POST" class="formulario">
+        <div class="formulario__campo">
+            <label class="formulario__label">Nombre del SLA</label>
+            <input type="text" name="nombre" class="formulario__input" required>
+        </div>
+        <div class="formulario__campo">
+            <label class="formulario__label">Descripción</label>
+            <textarea name="descripcion" class="formulario__textarea"></textarea>
+        </div>
+        <div class="formulario__campo">
+            <label class="formulario__label">Uptime Requerido (%)</label>
+            <input type="number" step="0.01" min="0" max="100" name="uptime_requerido" class="formulario__input" required value="99.5">
+        </div>
+        <div class="formulario__campo">
+            <label class="formulario__label">Multa por Hora ($)</label>
+            <input type="number" step="0.01" min="0" name="multa_por_hora" class="formulario__input" required value="100.0">
+        </div>
+        <div class="formulario__campo formulario__checkbox">
+            <input type="checkbox" name="activo" id="activo" checked>
+            <label for="activo" class="formulario__label">Activo</label>
+        </div>
+        <div class="formulario__acciones">
+            <button type="submit" class="btn btn--primary">Guardar SLA</button>
+            <a href="[[=URL('sla/index')]]" class="btn btn--secondary">Cancelar</a>
+        </div>
+    </form>
+</div>

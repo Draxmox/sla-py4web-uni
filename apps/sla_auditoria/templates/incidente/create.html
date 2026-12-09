@@ -1,0 +1,40 @@
+[[extend 'layout.html']]
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Registrar Incidente de Caída</h1>
+        <a href="[[=URL('incidente/index')]]" class="btn btn--secondary">Volver</a>
+    </div>
+
+    [[if errors:]]
+    <div class="alerta--error">
+        <ul>
+            [[for err in errors:]]
+            <li>[[=err]]</li>
+            [[pass]]
+        </ul>
+    </div>
+    [[pass]]
+
+    <form method="POST" class="formulario">
+        <div class="formulario__campo">
+            <label class="formulario__label">Sistema IT</label>
+            <select name="sistema_id" class="formulario__select" required>
+                [[for sistema in sistemas:]]
+                <option value="[[=sistema.id]]">[[=sistema.nombre]]</option>
+                [[pass]]
+            </select>
+        </div>
+        <div class="formulario__campo">
+            <label class="formulario__label">Fecha y Hora de Inicio</label>
+            <input type="datetime-local" name="fecha_hora_inicio" class="formulario__input" required>
+        </div>
+        <div class="formulario__campo">
+            <label class="formulario__label">Descripción</label>
+            <textarea name="descripcion" class="formulario__textarea"></textarea>
+        </div>
+        <div class="formulario__acciones">
+            <button type="submit" class="btn btn--primary">Registrar Incidente</button>
+            <a href="[[=URL('incidente/index')]]" class="btn btn--secondary">Cancelar</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,33 @@
+[[extend 'layout.html']]
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Panel de Control - Gobernanza SLA</h1>
+        <p>Bienvenido, [[=user.get('first_name', user.get('email'))]]</p>
+    </div>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3 class="card__title">Acuerdos SLA</h3>
+            <p class="card__body">[[=total_slas]] acuerdos configurados.</p>
+            <a href="[[=URL('sla/index')]]" class="btn btn--primary">Gestionar SLAs</a>
+        </div>
+
+        <div class="card">
+            <h3 class="card__title">Sistemas IT</h3>
+            <p class="card__body">[[=total_sistemas]] sistemas monitoreados.</p>
+            <a href="[[=URL('sistema/index')]]" class="btn btn--primary">Gestionar Sistemas</a>
+        </div>
+
+        <div class="card">
+            <h3 class="card__title">Incidentes de Caída</h3>
+            <p class="card__body">[[=incidentes_abiertos]] incidentes abiertos actualmente.</p>
+            <a href="[[=URL('incidente/index')]]" class="btn btn--primary">Ver Incidentes</a>
+        </div>
+
+        <div class="card">
+            <h3 class="card__title">Auditoría Mensual</h3>
+            <p class="card__body">[[=total_auditorias]] auditorías registradas.</p>
+            <a href="[[=URL('auditoria/index')]]" class="btn btn--primary">Módulo de Auditoría</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLA Auditoría</title>
+    <link rel="stylesheet" href="[[=URL('static/css/styles.css')]]">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="[[=URL('index')]]" class="nav__logo">SLA System</a>
+            <div class="nav__menu">
+                <a href="[[=URL('sla/index')]]" class="nav__link">SLAs</a>
+                <a href="[[=URL('sistema/index')]]" class="nav__link">Sistemas</a>
+                <a href="[[=URL('incidente/index')]]" class="nav__link">Incidentes</a>
+                <a href="[[=URL('auditoria/index')]]" class="nav__link">Auditoría</a>
+                <a href="[[=URL('auth/logout')]]" class="nav__link">Salir</a>
+            </div>
+        </nav>
+    </header>
+    <main class="main">
+        [[include]]
+    </main>
+    <footer class="footer">
+        <p>Sistema de Gobernanza y Auditoría de SLA - © 2026</p>
+    </footer>
+</body>
+</html>

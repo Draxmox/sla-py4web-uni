@@ -1,0 +1,44 @@
+[[extend 'layout.html']]
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Registrar Sistema IT</h1>
+        <a href="[[=URL('sistema/index')]]" class="btn btn--secondary">Volver</a>
+    </div>
+
+    [[if errors:]]
+    <div class="alerta--error">
+        <ul>
+            [[for err in errors:]]
+            <li>[[=err]]</li>
+            [[pass]]
+        </ul>
+    </div>
+    [[pass]]
+
+    <form method="POST" class="formulario">
+        <div class="formulario__campo">
+            <label class="formulario__label">Nombre del Sistema</label>
+            <input type="text" name="nombre" class="formulario__input" required>
+        </div>
+        <div class="formulario__campo">
+            <label class="formulario__label">Descripción</label>
+            <textarea name="descripcion" class="formulario__textarea"></textarea>
+        </div>
+        <div class="formulario__campo">
+            <label class="formulario__label">Acuerdo SLA</label>
+            <select name="sla_id" class="formulario__select" required>
+                [[for sla in slas:]]
+                <option value="[[=sla.id]]">[[=sla.nombre]] ([[=sla.uptime_requerido]]%)</option>
+                [[pass]]
+            </select>
+        </div>
+        <div class="formulario__campo formulario__checkbox">
+            <input type="checkbox" name="activo" id="activo" checked>
+            <label for="activo" class="formulario__label">Activo</label>
+        </div>
+        <div class="formulario__acciones">
+            <button type="submit" class="btn btn--primary">Registrar Sistema</button>
+            <a href="[[=URL('sistema/index')]]" class="btn btn--secondary">Cancelar</a>
+        </div>
+    </form>
+</div>

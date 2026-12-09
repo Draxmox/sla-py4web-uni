@@ -1,0 +1,43 @@
+[[extend 'layout.html']]
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Acuerdos SLA</h1>
+        [[if has_role(user, 'admin_ti'):]]
+        <a href="[[=URL('sla/create')]]" class="btn btn--primary">Crear nuevo SLA</a>
+        [[pass]]
+    </div>
+
+    <table class="tabla-sla">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Uptime Requerido</th>
+                <th>Multa/Hora</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            [[for sla in slas:]]
+            <tr class="tabla-sla__fila">
+                <td>[[=sla.nombre]]</td>
+                <td>[[=sla.uptime_requerido]]%</td>
+                <td>[[=sla.multa_por_hora]]</td>
+                <td>
+                    <span class="badge [[='badge--activo' if sla.activo else 'badge--inactivo']]">
+                        [[='Activo' if sla.activo else 'Inactivo']]
+                    </span>
+                </td>
+                <td>
+                    [[if has_role(user, 'admin_ti'):]]
+                    <a href="[[=URL('sla/edit', sla.id)]]" class="btn btn--secondary">Editar</a>
+                    <form action="[[=URL('sla/delete', sla.id)]]" method="POST" class="formulario--inline">
+                        <button type="submit" class="btn btn--danger" onclick="return confirm('¿Eliminar este SLA?')">Eliminar</button>
+                    </form>
+                    [[pass]]
+                </td>
+            </tr>
+            [[pass]]
+        </tbody>
+    </table>
+</div>
