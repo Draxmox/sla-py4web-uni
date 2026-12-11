@@ -175,8 +175,8 @@ def sistema_index():
     sistemas = db(db.sistema_it.sla_id == db.acuerdo_sla.id).select(
         db.sistema_it.ALL, db.acuerdo_sla.ALL, orderby=db.sistema_it.nombre
     )
+   
     return dict(has_role=has_role, sistemas=sistemas, user=user)
-
 
 @action("sistema/create", method=["GET", "POST"])
 @action.uses("sistema/create.html", db, session, auth)
@@ -493,10 +493,20 @@ def auditoria_index():
         orderby=~db.auditoria_mensual.anio | ~db.auditoria_mensual.mes,
     )
 
+
+
+    totales_por_sistema = {}
+    for row in auditorias:
+        sid = row.auditoria_mensual.sistema_id
+        minutos = row.auditoria_mensual.minutos_caida_total or 0
+        totales_por_sistema[sid] = totales_por_sistema.get(sid,0)+minutos        
+
+
     return dict(has_role=has_role, 
         sistemas=sistemas,
         auditorias=auditorias,
         errors=errors,
         success_msg=success_msg,
         user=user,
+        totales_por_sistema=totales_por_sistema,
     )

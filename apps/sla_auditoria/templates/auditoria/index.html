@@ -59,6 +59,7 @@
                 <th>Horas Exceso</th>
                 <th>Multa ($)</th>
                 <th>Cumple</th>
+                <th>Caidas Totales por Sistema</th>
             </tr>
         </thead>
         <tbody>
@@ -76,6 +77,7 @@
                         [[='Cumple' if row.auditoria_mensual.cumple_sla else 'Incumple']]
                     </span>
                 </td>
+                <td>[[=totales_por_sistema.get(row.auditoria_mensual.sistema_id, 0)]] min</td>
             </tr>
             [[pass]]
         </tbody>
